@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VUP</title>
+  <style>
+    :root {
+      --ink: #1e1e1e;
+      --muted: #686868;
+      --line: #cfcfcf;
+      --soft: #f7f7f7;
+      --green: #3e9b5f;
+      --green-soft: #dcefe2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: "Times New Roman", Times, serif;
+      line-height: 1.45;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 34px 0 52px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: normal;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 6px 0 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(190px, 0.72fr) minmax(0, 2fr);
+      gap: 34px;
+      align-items: start;
+    }
+
+    .left-column {
+      border-right: 1px solid var(--line);
+      min-height: 610px;
+      padding: 4px 28px 0 0;
+    }
+
+    .left-column h2 {
+      font-size: 1.45rem;
+      font-weight: normal;
+      margin: 0 0 14px;
+    }
+
+    .left-column p, .left-column li {
+      color: #444;
+      font-size: 0.98rem;
+    }
+
+    .left-column ul {
+      margin: 20px 0 0;
+      padding-left: 20px;
+    }
+
+    .left-column li { margin-bottom: 9px; }
+
+    .right-column {
+      display: grid;
+      gap: 18px;
+    }
+
+    .text-box {
+      border: 1px solid var(--line);
+      padding: 20px 22px 22px;
+    }
+
+    .box-heading {
+      align-items: center;
+      display: flex;
+      gap: 13px;
+      margin-bottom: 2px;
+    }
+
+    .image-placeholder {
+      align-items: center;
+      background: var(--soft);
+      border: 1px solid #b8b8b8;
+      color: #777;
+      display: inline-flex;
+      flex: 0 0 48px;
+      font-size: 0.78rem;
+      height: 48px;
+      justify-content: center;
+      letter-spacing: 0.05em;
+    }
+
+    .text-box h3 {
+      font-size: 1.45rem;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    .text-box h4 {
+      color: var(--muted);
+      font-size: 1rem;
+      font-style: italic;
+      font-weight: normal;
+      margin: 7px 0 12px 61px;
+    }
+
+    .text-box p {
+      font-size: 1rem;
+      margin: 0;
+    }
+	
+	.progress-box-25 {
+      background: #fbfbfb;
+      border: 1px solid var(--line);
+      padding: 16px 18px 18px;
+    }
+
+    .progress-box-25 h3 {
+      font-size: 1.15rem;
+      font-weight: normal;
+      margin: 0 0 10px;
+    }
+
+    .progress-bar-25 {
+      display: grid;
+      gap: 4px;
+      grid-template-columns: repeat(4, 1fr);
+      height: 16px;
+    }
+
+    .progress-bar-25 span {
+      background: var(--green-soft);
+      border: 1px solid #b8d8c1;
+    }
+
+    .progress-bar-25 span:nth-child(-n+1) { background: var(--green); }
+
+    .progress-label-25 {
+      color: var(--muted);
+      display: flex;
+      font-size: 0.9rem;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .progress-box-25 {
+      background: #fbfbfb;
+      border: 1px solid var(--line);
+      padding: 16px 18px 18px;
+    }
+
+    .progress-box-25 h3 {
+      font-size: 1.15rem;
+      font-weight: normal;
+      margin: 0 0 10px;
+    }
+
+    .progress-bar-50 {
+      display: grid;
+      gap: 4px;
+      grid-template-columns: repeat(4, 1fr);
+      height: 16px;
+    }
+
+    .progress-bar-50 span {
+      background: var(--green-soft);
+      border: 1px solid #b8d8c1;
+    }
+
+    .progress-bar-50 span:nth-child(-n+2) { background: var(--green); }
+
+    .progress-label-50 {
+      color: var(--muted);
+      display: flex;
+      font-size: 0.9rem;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+	
+	.progress-box-75 {
+      background: #fbfbfb;
+      border: 1px solid var(--line);
+      padding: 16px 18px 18px;
+    }
+
+    .progress-box-75 h3 {
+      font-size: 1.15rem;
+      font-weight: normal;
+      margin: 0 0 10px;
+    }
+
+    .progress-bar-75 {
+      display: grid;
+      gap: 4px;
+      grid-template-columns: repeat(4, 1fr);
+      height: 16px;
+    }
+
+    .progress-bar-75 span {
+      background: var(--green-soft);
+      border: 1px solid #b8d8c1;
+    }
+
+    .progress-bar-75 span:nth-child(-n+3) { background: var(--green); }
+
+    .progress-label-100 {
+      color: var(--muted);
+      display: flex;
+      font-size: 0.9rem;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+	
+	.progress-box-100 {
+      background: #fbfbfb;
+      border: 1px solid var(--line);
+      padding: 16px 18px 18px;
+    }
+
+    .progress-box-100 h3 {
+      font-size: 1.15rem;
+      font-weight: normal;
+      margin: 0 0 10px;
+    }
+
+    .progress-bar-100 {
+      display: grid;
+      gap: 4px;
+      grid-template-columns: repeat(4, 1fr);
+      height: 16px;
+    }
+
+    .progress-bar-100 span {
+      background: var(--green-soft);
+      border: 1px solid #b8d8c1;
+    }
+
+    .progress-bar-100 span { background: var(--green); }
+
+    .progress-label-100 {
+      color: var(--muted);
+      display: flex;
+      font-size: 0.9rem;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .page { width: min(100% - 30px, 560px); padding-top: 22px; }
+      .layout { grid-template-columns: 1fr; gap: 24px; }
+      .left-column { border-bottom: 1px solid var(--line); border-right: 0; min-height: auto; padding: 0 0 20px; }
+      .text-box h4 { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Vishal U.</h1>
+      <p><a href="https://www.linkedin.com/in/vup/">LinkedIn</a></p>
+    </header>
+
+    <main class="layout">
+      <aside class="left-column">
+        <h2>Skills</h2>
+        <p>IT-KENNTNISSE</p>
+        <ul style="list-style-type:none;">
+          <li>MS Office
+		  <section class="progress-box-100">
+          <div class="progress-bar-100" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+		  </li>
+          <li>LaTeX, R, Python, SQL
+		  <section class="progress-box-100">
+          <div class="progress-bar-100" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+		  </li>
+          <li>SAS, VBA
+		  <section class="progress-box-75">
+          <div class="progress-bar-75" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+		  </li>
+		  <li>Tableau, PowerBI
+		  <section class="progress-box-25">
+          <div class="progress-bar-25" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+		  </li>
+        </ul>
+		
+		<p>SPRACHEN</p>
+		<ul style="list-style-type:none;">
+          <p style="text-align: justify;">Englisch - C2</p>
+          <p style="text-align: justify;">Deutsch - C1</p>
+          <p style="text-align: justify;">Französisch - B1</p>
+		  <p style="text-align: justify;">Japanisch - A2</p>
+        </ul>
+		
+		<p>ONLINE-KURSE</p>
+		<ul style="list-style-type:none;">
+          <p style="text-align: justify;"><b>ISTQB</b> CTFL v4.0-Tester</p>
+          <p style="text-align: justify;">Databases: Relational Databases and SQL <i>(Stanford University)</i></p>
+          <p style="text-align: justify;">Financial Risk Management <b>(FRM)</b> – Teil I <i>(GARP)</i></p>
+        </ul>
+		
+      </aside>
+
+      <section class="right-column" aria-label="Main content">
+		<h2 id="details-heading">Arbeitserfahrung</h2>
+			<article class="text-box">
+			  <div class="box-heading">
+				<img class="image-placeholder" src="advisense_logo.jpg">
+				<h3>Manager – Advisense GmbH</h3>
+			  </div>
+			  <h4>09/2021-bis dato</h4>
+			  <p><ul>
+				  <li>Unterstützung beim Umbau der Meldewesenarchitektur</li>
+				  <li>Mitgestaltung einer neuen SQL-Datenbank</li>
+				  <li>Programmierung diverser Fachfunktionen in SQL</li>
+				  <li>Koordinierung der NACE-Aktualisierung</li>
+				  <li>Test- und Releasemanagement</li>
+				</ul></p>
+			</article>
+
+			<article class="text-box">
+			  <div class="box-heading">
+				<img class="image-placeholder" src="hvb_logo.jpg">
+				<h3>Werkstudent (Interne Validierung) - Unicredit Bank A.G.</h3>
+			  </div>
+			  <h4>09/2020-03/2021</h4>
+			  <p><ul>
+				  <li>LGD-Validierung IPRE und Windkraft Portfolios (Koautor)</li>
+				  <li>Durchführung statistischer Tests wie Trennschärfe, Stabilität und Kalibrierung</li>
+				  <li>Datenprüfung und -analyse</li>
+				  <li>Programmierung in SAS</li>
+				</ul></p>
+			</article>
+
+			<article class="text-box">
+			  <div class="box-heading">
+				<img class="image-placeholder" src="hvb_logo.jpg">
+				<h3>Praktikant (Multinational Corporates) - Unicredit Bank A.G</h3>
+			  </div>
+			  <h4>03/2020-08/2020</h4>
+			  <p><ul>
+				  <li>Unterstützung des „Head of Multinational Corporates Coverage (MNC)“ bei der Steuerung sowie bei strategischen Projekten innerhalb der Gruppe</li>
+				  <li>Kooperation mit Relationship-Managern, Kreditanalysten und Product Units bezüglich Risikoanalyse, Kreditanträgen und Kreditvergabeprozessen</li>
+				  <li>Technisches Mitwirken an Sonderprojekten (PushUp Strategy, Project Digitalisation)</li>
+				</ul></p>
+			</article>
+			
+			<h2 id="details-heading">Ausbildung</h2>
+			<article class="text-box">
+			  <div class="box-heading">
+				<img class="image-placeholder" src="frankfurtschool_logo.jpg">
+				<h3>Frankfurt School of Finance and Management</h3>
+			  </div>
+			  <h4>09/2021–04/2022</h4>
+			  <p><ul>
+				  <li>Meldewesen-Spezialist</li>
+				</ul></p>
+			</article>
+
+			<article class="text-box">
+			  <div class="box-heading">
+				<img class="image-placeholder" src="universitaet_freiburg_logo.jpg">
+				<h3>Albert-Ludwigs-Universität Freiburg</h3>
+			  </div>
+			  <h4>10/2018-05/2021</h4>
+			  <p><ul>
+				  <li>M.Sc. Economics (Information Systems and Network Economics)</li>
+				  <li>„The Faults in Defaults: Machine Learning Techniques in PD Estimation – Comparison, Application and Challenges “<b>(Masterarbeit)</b></li>
+				</ul></p>
+			</article>
+
+			<article class="text-box">
+			  <div class="box-heading">
+				<img class="image-placeholder" src="ghent_university_logo.jpg">
+				<h3>Universität Gent</h3>
+			  </div>
+			  <h4>09/2019-02/2020</h4>
+			  <p><ul>
+				  <li>Erasmussemester M.Sc. Business Engineering</li>
+				  <li>Gewinner – MENA Business Development Challenge (HICT)</li>
+				</ul></p>
+			</article>
+			
+			<article class="text-box">
+			  <div class="box-heading">
+				<img class="image-placeholder" src="mumbai_university_logo.jpg">
+				<h3>Universität Mumbai</h3>
+			  </div>
+			  <h4>06/2015-06/2018</h4>
+			  <p><ul>
+				  <li>B.A. Economics</li>
+				  <li>Redakteur Campus-Magazin »Imprints«</li>
+				  <li>Finanzvorstand Campus-Fest »Arthotsav«</li>
+				</ul></p>
+			</article>
+
+      </section>
+	  
+    </main>
+  </div>
+</body>
+</html>
